@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T&T Mobile Detailing — Premium Auto Detailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111111;
+    --panel: #161616;
+    --border: #2a2a2a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #f5f2ec;
+    --muted: #888;
+    --text: #d4cfc6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    transition: background 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(8,8,8,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 60% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 70%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 55%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    opacity: 0.15;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 30px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 44px;
+    max-width: 380px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--gold); }
+
+  .btn-ghost::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  /* HERO STATS */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .stat {
+    background: var(--panel);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-badge {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .badge-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .badge-text { font-size: 0.78rem; line-height: 1.5; color: var(--muted); letter-spacing: 0.05em; }
+  .badge-text strong { color: var(--white); display: block; font-size: 0.85rem; letter-spacing: 0.1em; }
+
+  /* SECTIONS */
+  section { padding: 100px 60px; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 60px;
+    letter-spacing: 0.04em;
+  }
+
+  /* SERVICES */
+  .services-bg { background: var(--dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--panel);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #1a1a1a; }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num { color: var(--gold-dim); }
+
+  .service-icon { font-size: 1.8rem; margin-bottom: 20px; }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .service-price span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    vertical-align: top;
+    margin-top: 6px;
+    display: inline-block;
+  }
+
+  .service-items {
+    list-style: none;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .service-items li {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .service-items li::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* PROCESS */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    position: relative;
+  }
+
+  .process-grid::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  }
+
+  .process-step { text-align: center; }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--gold);
+    background: var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+    background: var(--black);
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--dark); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 36px 30px;
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: 10px;
+    left: 24px;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    margin-top: 16px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .author-name { font-size: 0.82rem; color: var(--white); font-weight: 500; letter-spacing: 0.1em; }
+  .author-vehicle { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  .stars { color: var(--gold); font-size: 0.7rem; margin-bottom: 12px; letter-spacing: 2px; }
+
+  /* BOOKING */
+  .booking-section {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .booking-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input, select, textarea {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+  select option { background: var(--panel); }
+
+  textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 60px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .contact-value { font-size: 0.95rem; color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    padding: 50px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px 0 48px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.9s ease both; }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  [data-reveal].visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* BOOKING MANAGER */
+  .manage-section { background: var(--dark); border-top: 1px solid var(--border); }
+  .mg-stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:40px; }
+  .mg-stat { background:var(--panel); padding:24px 20px; text-align:center; }
+  .mg-stat-num { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:300; color:var(--gold); line-height:1; margin-bottom:6px; }
+  .mg-stat-label { font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+  .mg-controls { display:flex; gap:12px; margin-bottom:28px; flex-wrap:wrap; align-items:center; }
+  .mg-input { background:var(--panel)!important; border:1px solid var(--border)!important; color:var(--white)!important; padding:12px 16px!important; font-family:'Barlow Condensed',sans-serif!important; font-size:0.9rem!important; letter-spacing:0.05em!important; outline:none!important; width:220px!important; transition:border-color 0.3s!important; }
+  .mg-input:focus { border-color:var(--gold)!important; }
+  .mg-select { background:var(--panel)!important; border:1px solid var(--border)!important; color:var(--white)!important; padding:12px 16px!important; font-family:'Barlow Condensed',sans-serif!important; font-size:0.9rem!important; cursor:pointer; width:160px!important; }
+  .mg-select:focus { border-color:var(--gold)!important; }
+  .mg-vtoggle { margin-left:auto; display:flex; gap:0; border:1px solid var(--border); }
+  .mg-vbtn { padding:10px 20px; border:none; font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer; transition:all 0.2s; background:var(--panel); color:var(--muted); }
+  .mg-vbtn.active { background:var(--gold); color:var(--black); font-weight:600; }
+  .mg-list { display:flex; flex-direction:column; gap:6px; }
+  .mg-card { background:var(--panel); border:1px solid var(--border); padding:18px 24px; display:flex; align-items:center; gap:20px; transition:border-color 0.3s; position:relative; overflow:hidden; }
+  .mg-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); }
+  .mg-card:hover { border-color:rgba(201,168,76,0.3); }
+  .mg-card-info { flex:1; min-width:0; }
+  .mg-card-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:var(--white); margin-bottom:4px; }
+  .mg-card-detail { font-size:0.8rem; color:var(--muted); letter-spacing:0.06em; }
+  .mg-badge { padding:4px 14px; font-size:0.65rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; white-space:nowrap; }
+  .mg-badge-confirmed { background:rgba(76,201,120,0.12); color:#6ee7a0; border:1px solid rgba(76,201,120,0.2); }
+  .mg-badge-pending { background:var(--gold-dim); color:var(--gold-light); border:1px solid rgba(201,168,76,0.2); }
+  .mg-badge-cancelled { background:rgba(201,76,76,0.12); color:#e07a7a; border:1px solid rgba(201,76,76,0.2); }
+  .mg-btn-icon { background:none; border:none; cursor:pointer; padding:6px; font-size:1rem; transition:color 0.2s; }
+  .mg-btn-edit { color:var(--muted); }
+  .mg-btn-edit:hover { color:var(--gold); }
+  .mg-btn-del { color:#e07a7a; opacity:0.5; }
+  .mg-btn-del:hover { opacity:1; }
+  .mg-empty { text-align:center; padding:60px 20px; color:var(--muted); font-size:0.9rem; letter-spacing:0.1em; }
+  .mg-week-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .mg-week-label { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--muted); }
+  .mg-btn-nav { background:var(--panel); border:1px solid var(--border); color:var(--white); padding:10px 20px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:500; letter-spacing:0.1em; cursor:pointer; transition:border-color 0.3s; }
+  .mg-btn-nav:hover { border-color:var(--gold); }
+  .mg-week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+  .mg-day-col { background:var(--panel); padding:14px 10px; min-height:180px; }
+  .mg-day-col.today { background:#141820; }
+  .mg-day-header { text-align:center; margin-bottom:12px; }
+  .mg-day-name { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+  .mg-day-num { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; color:var(--white); }
+  .mg-day-num.today { color:var(--gold); }
+  .mg-day-bk { background:var(--gold-dim); border-left:2px solid var(--gold); padding:6px 8px; margin-bottom:5px; cursor:pointer; transition:background 0.2s; }
+  .mg-day-bk:hover { background:rgba(201,168,76,0.22); }
+  .mg-day-time { font-size:0.62rem; color:var(--gold); font-weight:600; letter-spacing:0.1em; }
+  .mg-day-bname { font-size:0.75rem; color:var(--white); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mg-day-bsvc { font-size:0.62rem; color:var(--muted); margin-top:1px; }
+  .mg-day-empty { font-size:0.68rem; color:#2a2a2a; text-align:center; margin-top:30px; }
+  .mg-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; z-index:9998; backdrop-filter:blur(4px); animation:mgFade 0.2s ease; }
+  .mg-modal { background:var(--panel); border:1px solid var(--border); padding:40px 36px; width:440px; max-width:92vw; animation:mgSlide 0.25s ease; }
+  .mg-modal h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; color:var(--gold); margin-bottom:28px; }
+  .mg-modal-actions { display:flex; gap:12px; margin-top:32px; }
+  .mg-btn-cancel { flex:1; padding:13px; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer; transition:border-color 0.3s; }
+  .mg-btn-cancel:hover { border-color:var(--muted); }
+  .mg-btn-save { flex:1; padding:13px; border:none; background:var(--gold); color:var(--black); font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; transition:background 0.3s; }
+  .mg-btn-save:hover { background:var(--gold-light); }
+  @keyframes mgFade { from{opacity:0} to{opacity:1} }
+  @keyframes mgSlide { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    section { padding: 70px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .process-grid::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .booking-inner { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    .mg-week-grid { grid-template-columns:repeat(3,1fr); }
+    .mg-controls { flex-direction:column; align-items:stretch; }
+    .mg-input { width:100%!important; }
+    .mg-select { width:100%!important; }
+    .mg-vtoggle { margin-left:0; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">T<span>&</span>T Mobile Detailing</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    <li><a href="#manage" style="color:var(--gold);font-weight:600;">Manage</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content container">
+    <div class="hero-left">
+      <div class="hero-eyebrow">T&T Mobile Detailing</div>
+      <h1>Your car,<br><em>perfected.</em></h1>
+      <p class="hero-desc">We treat every vehicle as if it were our own. From a thorough interior refresh to full paint correction and ceramic coating — precision detailing that lasts.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">Book a Detail</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">2k+</div><div class="stat-label">Cars Detailed</div></div>
+        <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Avg. Rating</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-icon">✓</div>
+        <div class="badge-text">
+          <strong>Licensed & Insured</strong>
+          Fully insured detailing on your property or ours — your vehicle is always protected.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="container">
+    <div class="section-label" data-reveal>Our Services</div>
+    <h2 data-reveal>The <em>full suite</em><br>of detailing.</h2>
+    <div class="gold-divider" data-reveal></div>
+    <div class="services-grid" data-reveal>
+
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">🚿</div>
+        <div class="service-name">Signature Wash</div>
+        <p class="service-desc">A thorough hand wash, clay bar treatment, and spot-free rinse — the foundation of every great detail.</p>
+        <ul class="service-items">
+          <li>Hand wash & dry</li>
+          <li>Clay bar decontamination</li>
+          <li>Tire & wheel cleaning</li>
+          <li>Window polish</li>
+        </ul>
+        <div class="service-price">$79 <span>Starting from</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">✨</div>
+        <div class="service-name">Interior Detail</div>
+        <p class="service-desc">Deep cleaning of every surface inside your vehicle — from headliner to carpet, steam-cleaned and conditioned.</p>
+        <ul class="service-items">
+          <li>Full vacuum & steam clean</li>
+          <li>Leather conditioning</li>
+          <li>Dashboard & trim dressing</li>
+          <li>Odor elimination</li>
+        </ul>
+        <div class="service-price">$149 <span>Starting from</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">💎</div>
+        <div class="service-name">Full Detail</div>
+        <p class="service-desc">The complete Apex experience — interior and exterior combined into one transformative detail session.</p>
+        <ul class="service-items">
+          <li>Everything in 01 & 02</li>
+          <li>Single-stage polish</li>
+          <li>Sealant protection</li>
+          <li>Engine bay dressing</li>
+        </ul>
+        <div class="service-price">$249 <span>Starting from</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon">🔬</div>
+        <div class="service-name">Paint Correction</div>
+        <p class="service-desc">Multi-stage machine polishing to remove swirl marks, scratches, and oxidation — restoring your paint to showroom clarity.</p>
+        <ul class="service-items">
+          <li>Paint depth measurement</li>
+          <li>2-stage machine polish</li>
+          <li>Swirl & scratch removal</li>
+          <li>Panel inspection & report</li>
+        </ul>
+        <div class="service-price">$499 <span>Starting from</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon">🛡️</div>
+        <div class="service-name">Ceramic Coating</div>
+        <p class="service-desc">Professional-grade ceramic protection that bonds to your paint — resisting UV, water, and contaminants for years.</p>
+        <ul class="service-items">
+          <li>Full paint correction prep</li>
+          <li>9H ceramic application</li>
+          <li>2–5 year protection</li>
+          <li>Certification & warranty</li>
+        </ul>
+        <div class="service-price">$899 <span>Starting from</span></div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-icon">🚗</div>
+        <div class="service-name">Mobile Detailing</div>
+        <p class="service-desc">We come to you. Full detailing services at your home or office — all equipment and water supplied by us.</p>
+        <ul class="service-items">
+          <li>At-home or office</li>
+          <li>All services available</li>
+          <li>No hookup needed</li>
+          <li>Flexible scheduling</li>
+        </ul>
+        <div class="service-price">+$30 <span>Add-on fee</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-label" data-reveal>How It Works</div>
+    <h2 data-reveal>Simple.<br><em>Seamless.</em></h2>
+    <div class="gold-divider" data-reveal></div>
+    <div class="process-grid" data-reveal>
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Book Online</div>
+        <p class="step-desc">Choose your service, pick a time that works, and submit your vehicle details — takes 2 minutes.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Drop Off or We Come to You</div>
+        <p class="step-desc">Bring your car to our studio, or select mobile and we'll arrive fully equipped at your location.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">We Get to Work</div>
+        <p class="step-desc">Our detailers meticulously work through every step of your chosen service with professional-grade products.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-title">Enjoy the Results</div>
+        <p class="step-desc">Receive a final walkthrough and drive away in a vehicle that looks — and feels — showroom fresh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg" id="reviews">
+  <div class="container">
+    <div class="section-label" data-reveal>Customer Reviews</div>
+    <h2 data-reveal>What our clients<br><em>are saying.</em></h2>
+    <div class="gold-divider" data-reveal></div>
+    <div class="testimonials-grid" data-reveal>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">My 2022 Porsche has never looked this good. The paint correction removed years of swirl marks I thought were permanent. Absolutely flawless work.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">MICHAEL R.</div>
+            <div class="author-vehicle">2022 Porsche 911</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Had the full interior detail done after a road trip with the dog. The results were shocking — you'd never know an animal had ever been in the car.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div>
+            <div class="author-name">SARAH L.</div>
+            <div class="author-vehicle">2020 Range Rover Sport</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">The ceramic coating has been on my truck for 8 months now and it still beads water like day one. Worth every penny and the team was incredibly professional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">TK</div>
+          <div>
+            <div class="author-name">TYLER K.</div>
+            <div class="author-vehicle">2023 RAM 1500 TRX</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div>
+      <div class="section-label" data-reveal>Get Started</div>
+      <h2 data-reveal>Book your<br><em>detail today.</em></h2>
+      <p class="section-sub" data-reveal>Fill out the form and we'll confirm your appointment within 24 hours. Same-week slots often available.</p>
+
+      <div class="contact-info" data-reveal>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">1284 Auto Plaza Drive, Sparks, NV 89431</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">775-378-0675 · 775-386-8386</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Mon – Sat: 8am – 6pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="775-378-0675">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Vehicle</label>
+        <input type="text" placeholder="Year / Make / Model">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service</label>
+          <select>
+            <option>Signature Wash — $79+</option>
+            <option>Interior Detail — $149+</option>
+            <option>Full Detail — $249+</option>
+            <option>Paint Correction — $499+</option>
+            <option>Ceramic Coating — $899+</option>
+            <option>Mobile Detail (+$30)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea placeholder="Any special requests or concerns about your vehicle..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; text-align:center; font-size:0.9rem;" onclick="submitBookingForm()">Request Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MANAGE BOOKINGS -->
+<section class="manage-section" id="manage">
+  <div class="container">
+    <div class="section-label" data-reveal>Admin Dashboard</div>
+    <h2 data-reveal>Manage<br><em>Bookings.</em></h2>
+    <div class="gold-divider" data-reveal></div>
+    <button class="btn-primary" style="margin-bottom:36px;" onclick="mgOpenAdd()" data-reveal>+ New Booking</button>
+    <div class="mg-stats-grid" id="mgStats" data-reveal></div>
+    <div class="mg-controls" data-reveal>
+      <input class="mg-input" placeholder="Search name or service…" id="mgSearch" oninput="mgRender()">
+      <select class="mg-select" id="mgFilter" onchange="mgRender()">
+        <option value="all">All Statuses</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="pending">Pending</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <div class="mg-vtoggle">
+        <button class="mg-vbtn active" id="mgBtnL" onclick="mgView('list')">List</button>
+        <button class="mg-vbtn" id="mgBtnW" onclick="mgView('week')">Week</button>
+      </div>
+    </div>
+    <div id="mgListEl" data-reveal></div>
+    <div id="mgWeekEl" style="display:none" data-reveal></div>
+  </div>
+</section>
+
+<!-- MANAGE MODAL -->
+<div class="mg-overlay" id="mgModal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mg-modal">
+    <h3 id="mgMTitle">New Booking</h3>
+    <div class="form-group"><label>Client Name</label><input type="text" id="mgFName" placeholder="Full name"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone</label><input type="tel" id="mgFPhone" placeholder="775-000-0000"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="mgFEmail" placeholder="email@example.com"></div>
+    </div>
+    <div class="form-group"><label>Vehicle</label><input type="text" id="mgFVehicle" placeholder="Year / Make / Model"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Service</label>
+        <select id="mgFService">
+          <option>Signature Wash — $79+</option>
+          <option>Interior Detail — $149+</option>
+          <option>Full Detail — $249+</option>
+          <option>Paint Correction — $499+</option>
+          <option>Ceramic Coating — $899+</option>
+          <option>Mobile Detail (+$30)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Date</label><input type="date" id="mgFDate"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Time</label><select id="mgFTime"></select></div>
+      <div class="form-group"><label>Status</label>
+        <select id="mgFStatus">
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea id="mgFNotes" placeholder="Special requests…" style="min-height:60px"></textarea></div>
+    <div class="mg-modal-actions">
+      <button class="mg-btn-cancel" onclick="document.getElementById('mgModal').style.display='none'">Cancel</button>
+      <button class="mg-btn-save" id="mgBtnSave" onclick="mgSave()">Add Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T<span>&</span>T Mobile Detailing</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#manage">Manage</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 T&T Mobile Detailing. All rights reserved.</div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('[data-reveal]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// ========== BOOKING MANAGEMENT ==========
+const TS = [];
+for (let h=8;h<=18;h++){TS.push(String(h).padStart(2,'0')+':00');if(h<18)TS.push(String(h).padStart(2,'0')+':30');}
+
+let bks=[], nxId=1, curView='list', curWeek=new Date(), editId=null;
+
+function mgLoad(){try{const d=JSON.parse(localStorage.getItem('tnt_bks'));if(d){bks=d.b||[];nxId=d.n||1;}}catch(e){}}
+function mgStore(){localStorage.setItem('tnt_bks',JSON.stringify({b:bks,n:nxId}));}
+function today(){return new Date().toISOString().split('T')[0];}
+function fmtD(s){return new Date(s+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function gWeek(base){const d=new Date(base),dy=d.getDay(),diff=d.getDate()-dy+(dy===0?-6:1),m=new Date(d);m.setDate(diff);const o=[];for(let i=0;i<7;i++){const n=new Date(m);n.setDate(m.getDate()+i);o.push(n);}return o;}
+function fDate(d){return d.toISOString().split('T')[0];}
+
+function mgFiltered(){
+  const s=document.getElementById('mgSearch').value.toLowerCase(),st=document.getElementById('mgFilter').value;
+  return bks.filter(b=>{
+    if(st!=='all'&&b.status!==st)return false;
+    if(s&&!b.name.toLowerCase().includes(s)&&!b.service.toLowerCase().includes(s)&&!(b.vehicle||'').toLowerCase().includes(s))return false;
+    return true;
+  }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+}
+
+function mgStats(){
+  const t=today(),stats=[
+    {l:'Total',v:bks.length},{l:'Today',v:bks.filter(b=>b.date===t&&b.status!=='cancelled').length},
+    {l:'Confirmed',v:bks.filter(b=>b.status==='confirmed').length},{l:'Pending',v:bks.filter(b=>b.status==='pending').length}
+  ];
+  document.getElementById('mgStats').innerHTML=stats.map(s=>'<div class="mg-stat"><div class="mg-stat-num">'+s.v+'</div><div class="mg-stat-label">'+s.l+'</div></div>').join('');
+}
+
+function mgList(){
+  const f=mgFiltered(),el=document.getElementById('mgListEl');
+  if(!f.length){el.innerHTML='<div class="mg-empty">No bookings found</div>';return;}
+  el.innerHTML='<div class="mg-list">'+f.map(b=>{
+    const bc=b.status==='confirmed'?'mg-badge-confirmed':b.status==='pending'?'mg-badge-pending':'mg-badge-cancelled';
+    const sl=b.status==='confirmed'?'Confirmed':b.status==='pending'?'Pending':'Cancelled';
+    return '<div class="mg-card"><div class="mg-card-info"><div class="mg-card-name">'+esc(b.name)+'</div><div class="mg-card-detail">'+fmtD(b.date)+' · '+b.time+' · '+esc(b.service)+(b.vehicle?' · '+esc(b.vehicle):'')+'</div></div><span class="mg-badge '+bc+'">'+sl+'</span><button class="mg-btn-icon mg-btn-edit" onclick="mgEdit('+b.id+')" title="Edit">✎</button><button class="mg-btn-icon mg-btn-del" onclick="mgDel('+b.id+')" title="Delete">✕</button></div>';
+  }).join('')+'</div>';
+}
+
+function mgWeek(){
+  const dates=gWeek(curWeek),td=today();
+  const lbl=dates[0].toLocaleDateString('en-US',{month:'long',day:'numeric'})+' – '+dates[6].toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  let h='<div class="mg-week-nav"><button class="mg-btn-nav" onclick="mgShift(-1)">← Prev</button><span class="mg-week-label">'+lbl+'</span><button class="mg-btn-nav" onclick="mgShift(1)">Next →</button></div><div class="mg-week-grid">';
+  dates.forEach(wd=>{
+    const ds=fDate(wd),isT=ds===td;
+    const db=bks.filter(b=>b.date===ds&&b.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
+    h+='<div class="mg-day-col'+(isT?' today':'')+'"><div class="mg-day-header"><div class="mg-day-name">'+wd.toLocaleDateString('en-US',{weekday:'short'})+'</div><div class="mg-day-num'+(isT?' today':'')+'">'+wd.getDate()+'</div></div>';
+    if(db.length){db.forEach(b=>{h+='<div class="mg-day-bk" onclick="mgEdit('+b.id+')"><div class="mg-day-time">'+b.time+'</div><div class="mg-day-bname">'+esc(b.name)+'</div><div class="mg-day-bsvc">'+esc(b.service.split(' — ')[0])+'</div></div>';});}
+    else{h+='<div class="mg-day-empty">—</div>';}
+    h+='</div>';
+  });
+  h+='</div>';
+  document.getElementById('mgWeekEl').innerHTML=h;
+}
+
+function mgShift(dir){const d=new Date(curWeek);d.setDate(d.getDate()+dir*7);curWeek=d;mgWeek();}
+
+function mgView(v){
+  curView=v;
+  document.getElementById('mgBtnL').className='mg-vbtn'+(v==='list'?' active':'');
+  document.getElementById('mgBtnW').className='mg-vbtn'+(v==='week'?' active':'');
+  document.getElementById('mgListEl').style.display=v==='list'?'':'none';
+  document.getElementById('mgWeekEl').style.display=v==='week'?'':'none';
+  mgRender();
+}
+
+function mgRender(){mgStats();if(curView==='list')mgList();else mgWeek();}
+
+function mgOpenAdd(){
+  editId=null;
+  document.getElementById('mgMTitle').textContent='New Booking';
+  document.getElementById('mgBtnSave').textContent='Add Booking';
+  document.getElementById('mgFName').value='';
+  document.getElementById('mgFPhone').value='';
+  document.getElementById('mgFEmail').value='';
+  document.getElementById('mgFVehicle').value='';
+  document.getElementById('mgFDate').value=today();
+  document.getElementById('mgFTime').value='09:00';
+  document.getElementById('mgFService').selectedIndex=0;
+  document.getElementById('mgFStatus').value='pending';
+  document.getElementById('mgFNotes').value='';
+  document.getElementById('mgModal').style.display='';
+}
+
+function mgEdit(id){
+  const b=bks.find(x=>x.id===id);if(!b)return;
+  editId=id;
+  document.getElementById('mgMTitle').textContent='Edit Booking';
+  document.getElementById('mgBtnSave').textContent='Save Changes';
+  document.getElementById('mgFName').value=b.name;
+  document.getElementById('mgFPhone').value=b.phone||'';
+  document.getElementById('mgFEmail').value=b.email||'';
+  document.getElementById('mgFVehicle').value=b.vehicle||'';
+  document.getElementById('mgFDate').value=b.date;
+  document.getElementById('mgFTime').value=b.time;
+  document.getElementById('mgFService').value=b.service;
+  document.getElementById('mgFStatus').value=b.status;
+  document.getElementById('mgFNotes').value=b.notes||'';
+  document.getElementById('mgModal').style.display='';
+}
+
+function mgSave(){
+  const nm=document.getElementById('mgFName').value.trim();
+  if(!nm){document.getElementById('mgFName').focus();return;}
+  const d={name:nm,phone:document.getElementById('mgFPhone').value.trim(),email:document.getElementById('mgFEmail').value.trim(),vehicle:document.getElementById('mgFVehicle').value.trim(),date:document.getElementById('mgFDate').value,time:document.getElementById('mgFTime').value,service:document.getElementById('mgFService').value,status:document.getElementById('mgFStatus').value,notes:document.getElementById('mgFNotes').value.trim()};
+  if(editId!==null){bks=bks.map(b=>b.id===editId?{...b,...d}:b);}else{bks.push({id:nxId++,...d});}
+  mgStore();document.getElementById('mgModal').style.display='none';mgRender();
+}
+
+function mgDel(id){bks=bks.filter(b=>b.id!==id);mgStore();mgRender();}
+
+// Public booking form → saves into manage system
+function submitBookingForm(){
+  const sec=document.querySelector('.booking-section');
+  const inp=sec.querySelectorAll('input, select, textarea');
+  const nm=inp[0].value.trim(),ph=inp[1].value.trim(),em=inp[2].value.trim(),vh=inp[3].value.trim(),sv=inp[4].value,dt=inp[5].value,nt=inp[6].value.trim();
+  if(!nm){alert('Please enter your name.');inp[0].focus();return;}
+  if(!dt){alert('Please select a date.');inp[5].focus();return;}
+  bks.push({id:nxId++,name:nm,phone:ph,email:em,vehicle:vh,service:sv,date:dt,time:'09:00',status:'pending',notes:nt});
+  mgStore();mgRender();
+  inp.forEach(i=>{if(i.tagName==='SELECT')i.selectedIndex=0;else i.value='';});
+  alert('Thank you, '+nm+'! Your appointment request has been submitted. We\'ll confirm within 24 hours.');
+}
+
+// Init time dropdown
+(function(){const ts=document.getElementById('mgFTime');TS.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;ts.appendChild(o);});})();
+
+mgLoad();mgRender();
+</script>
+</body>
+</html>
